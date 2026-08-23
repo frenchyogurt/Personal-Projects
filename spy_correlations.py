@@ -3,6 +3,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 # all data sourced from marketwatch as of 8/22/2026
 
+# Gold Index:
 # initial data cleaning + visualization
 spy=pd.read_csv('spy_data.csv')
 gold=pd.read_csv('gold_data.csv')
@@ -14,7 +15,6 @@ fig, axes=plt.subplots(2,1)
 axes[0].plot(gold['Date'],gold['Close'])
 axes[1].plot(spy['Date'],spy['Close'])
 plt.show()
-
 # convert to log returns
 spy['Log_Returns'] = np.log(spy['Close'] / spy['Close'].shift(1))
 gold['Log_Returns'] = np.log(gold['Close'] / gold['Close'].shift(1))
@@ -22,7 +22,7 @@ gold['Log_Returns'] = np.log(gold['Close'] / gold['Close'].shift(1))
 df = pd.merge(spy[['Date', 'Log_Returns']], gold[['Date', 'Log_Returns']], on='Date', suffixes=('_spy', '_gold'))
 # drop null values
 df = df.dropna()
-# find correlation
+# find correlation (0.26)
 corr = df['Log_Returns_spy'].corr(df['Log_Returns_gold'])
 print('Correlation: ',corr)
 # scatterplots
@@ -32,6 +32,7 @@ plt.ylabel('Log Returns Gold')
 plt.title('Log Returns of SPY vs Gold')
 plt.show()
 
+# STOXX 600 (Europe)
 # initial data cleaning + visualization
 stoxx=pd.read_csv('stoxx_data.csv')
 stoxx['Date'] = pd.to_datetime(stoxx['Date'])
@@ -43,7 +44,7 @@ stoxx['Log_Returns'] = np.log(stoxx['Close'] / stoxx['Close'].shift(1))
 df = pd.merge(spy[['Date', 'Log_Returns']], stoxx[['Date', 'Log_Returns']], on='Date', suffixes=('_spy', '_stoxx'))
 # drop null values
 df = df.dropna()
-# find correlation
+# find correlation (0.55)
 corr = df['Log_Returns_spy'].corr(df['Log_Returns_stoxx'])
 print('Correlation: ',corr)
 # scatterplots

@@ -1,7 +1,7 @@
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
-# all data sourced from marketwatch
+# all data sourced from marketwatch as of 8/22/2026
 
 # initial data cleaning + visualization
 spy=pd.read_csv('spy_data.csv')
